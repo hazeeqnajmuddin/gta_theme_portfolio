@@ -46,6 +46,7 @@ export interface GtaModalData {
   modalImage?: string;
   modalImages?: string[];
   modalImageTitle?: string;
+  link?: string;
 }
 
 interface GtaModalProps {
@@ -80,16 +81,22 @@ export default function GtaModal({ isOpen, onClose, card, onNavigateLink }: GtaM
     }
     if (card.demoUrl) {
       links.push({ label: "VISIT LIVE WEBSITE", url: card.demoUrl, type: "demo" });
+    } else if (card.link && !card.link.includes("github.com") && !card.link.includes("credly.com") && !card.link.includes("coursera.org")) {
+      links.push({ label: "VISIT LIVE WEBSITE", url: card.link, type: "demo" });
     }
     if (card.githubLinks && card.githubLinks.length > 0) {
       card.githubLinks.forEach((l) => links.push({ label: l.label, url: l.url, type: "github" }));
     } else if (card.githubUrl) {
       links.push({ label: "OPEN GITHUB REPOSITORY", url: card.githubUrl, type: "github" });
+    } else if (card.link && card.link.includes("github.com")) {
+      links.push({ label: "OPEN GITHUB REPOSITORY", url: card.link, type: "github" });
     }
     if (card.badgeLinks && card.badgeLinks.length > 0) {
       card.badgeLinks.forEach((l) => links.push({ label: l.label, url: l.url, type: "cert" }));
     } else if (card.badgeUrl) {
       links.push({ label: "VERIFY OFFICIAL BADGE", url: card.badgeUrl, type: "cert" });
+    } else if (card.link && (card.link.includes("credly.com") || card.link.includes("coursera.org"))) {
+      links.push({ label: "VERIFY OFFICIAL CREDENTIAL", url: card.link, type: "cert" });
     }
 
     return links;

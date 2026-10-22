@@ -11,7 +11,7 @@ import {
   Wrench, Cpu, Smartphone, Server, CheckCircle2, 
   Code2, Layers, Calendar, LayoutDashboard, Lock, 
   Database, FileText, BarChart3, Users,
-  ArrowRight, ChevronRight
+  ArrowRight, ChevronRight, Calculator, Send, Sparkles
 } from "lucide-react";
 import { gtaSound } from "@/utils/gtaSounds";
 
@@ -90,6 +90,90 @@ const PROJECTS: ProjectItem[] = [
       { label: "AI MICROSERVICE API", url: "https://github.com/hazeeqnajmuddin/automate-ai-api" },
       { label: "DECISION TREE AI MODEL", url: "https://github.com/hazeeqnajmuddin/automate_dt_ai" }
     ]
+  },
+  {
+    id: "split-ler",
+    title: "SPLIT_LER",
+    subtitle: "30/70 Hybrid Utility Bill Split Calculator & WhatsApp Dispatch",
+    badge: "UTILITY APP",
+    badgeColor: "bg-[#059669]",
+    badgeText: "text-white",
+    description1: "Select to view the split_ler hybrid utility bill split calculator.",
+    description2: "A clean, responsive utility bill calculator built with React, Vite, TypeScript, and Tailwind CSS. Employs a 30/70 hybrid model, penny-balancing rounding logic, and 1-click formatted WhatsApp / Telegram settlement summaries.",
+    image: "/split_ler_preview.webp",
+    thumb: "/split_ler_preview.webp",
+    modalImages: [
+      "/split_ler_preview.webp"
+    ],
+    modalImageTitle: "APP PREVIEW",
+    overview: "split_ler is a clean, responsive utility bill split calculator engineered for housemates and shared apartments. Powered by a 30/70 Hybrid Model, it allocates 30% fixed base overhead (standby power, Wi-Fi, refrigerator) equally among all housemates, while 70% active consumption is split proportionally by recorded person-days stayed. Features a guaranteed penny-balancing algorithm ensuring individual shares strictly equal the total bill to the cent, plus instant 1-click formatted WhatsApp and Telegram settlement summaries with DuitNow payment details.",
+    modules: [
+      {
+        title: "30/70 Hybrid Model Engine",
+        desc: "Fair overhead allocation dividing 30% fixed 24/7 costs equally and 70% variable costs by person-days stayed.",
+        icon: <Calculator className="w-4 h-4 text-[#fabb15]" />
+      },
+      {
+        title: "Penny-Balancing Algorithm",
+        desc: "Guaranteed penny-balancing algorithm eliminating rounding discrepancies by attributing 1-cent variances to the highest payer.",
+        icon: <CheckCircle2 className="w-4 h-4 text-[#00a8ff]" />
+      },
+      {
+        title: "Instant WhatsApp & Telegram Dispatch",
+        desc: "1-click shareable markdown summary generator with live message preview and direct deep links for payment collection.",
+        icon: <Send className="w-4 h-4 text-[#2ecc71]" />
+      },
+      {
+        title: "Local Persistence & Custom Splits",
+        desc: "Automatic browser localStorage saving for housemate rosters, DuitNow details, and custom water divisor ratios.",
+        icon: <Layers className="w-4 h-4 text-purple-400" />
+      }
+    ],
+    technologies: ["React", "Vite", "TypeScript", "Tailwind CSS", "WhatsApp Deep Link", "30/70 Hybrid Model", "LocalStorage", "Lucide Icons"],
+    demoUrl: "https://split-ler.hazeeq.my",
+    githubUrl: "https://github.com/hazeeqnajmuddin/split-ler"
+  },
+  {
+    id: "shopee-wrapped",
+    title: "SHOPEE WRAPPED",
+    subtitle: "Privacy-First E-Commerce Spend Analyzer & Story Infographic Generator",
+    badge: "ANALYTICS",
+    badgeColor: "bg-[#ee4d2d]",
+    badgeText: "text-white",
+    description1: "Select to view Shopee Wrapped privacy-first spend analyzer and story generator.",
+    description2: "A 100% client-side privacy-first web application that extracts, calculates, and visualizes lifetime purchase histories and spending on Shopee. Generates high-res 9:16 Story PNG cards tailored for WhatsApp Status and Instagram Stories.",
+    image: "/shopee_wrapped_preview.webp",
+    thumb: "/shopee_wrapped_preview.webp",
+    modalImages: [
+      "/shopee_wrapped_preview.webp"
+    ],
+    modalImageTitle: "APP PREVIEW",
+    overview: "Shopee Wrapped is a 100% client-side privacy-first web application that extracts, calculates, and visualizes lifetime purchase histories and spending on Shopee. Operates via an authenticated browser bookmarklet or console script with zero server uploads and zero password risk. Analyzes monthly spending trends, peak sale surges (9.9, 11.11, 12.12), top merchant rankings, and assigns shopper personas. Exports high-res 9:16 Story PNG cards tailored for WhatsApp Status and Instagram Stories, complete with searchable order tables and CSV export.",
+    modules: [
+      {
+        title: "Zero-Server Client-Side Engine",
+        desc: "100% in-browser memory processing with zero server uploads or external transmissions, keeping financial data private.",
+        icon: <Lock className="w-4 h-4 text-[#fabb15]" />
+      },
+      {
+        title: "9:16 Story Card Canvas Export",
+        desc: "Custom HTML5 Canvas generator creating high-resolution story graphics tailored for WhatsApp Status and Instagram Stories.",
+        icon: <Sparkles className="w-4 h-4 text-[#00a8ff]" />
+      },
+      {
+        title: "Visual Analytics & Peak Sale Surges",
+        desc: "Chart.js monthly trend visualization with automated double-digit campaign surge tracking (9.9, 11.11, 12.12).",
+        icon: <BarChart3 className="w-4 h-4 text-[#2ecc71]" />
+      },
+      {
+        title: "Multi-Region Currencies & CSV Export",
+        desc: "Full support for MYR, SGD, PHP, IDR, THB, VND, TWD, BRL, USD with searchable order records and CSV export.",
+        icon: <Database className="w-4 h-4 text-purple-400" />
+      }
+    ],
+    technologies: ["JavaScript", "Chart.js", "HTML5 Canvas", "Tailwind CSS", "Bookmarklet Engine", "Client-Side Privacy", "Story PNG Export"],
+    demoUrl: "https://shopeewrapped.hazeeq.my",
+    githubUrl: "https://github.com/hazeeqnajmuddin/ShopeeWrapped"
   },
   {
     id: "qa-suite",
