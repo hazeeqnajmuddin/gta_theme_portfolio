@@ -141,8 +141,9 @@ const EDUCATION_CARDS: AboutCard[] = [
     badgeColor: "bg-[#4a90e2]",
     badgeTextColor: "text-white",
     description: "Final-year Software Engineering student.",
-    image: "/Degree_Dinner.PNG",
+    image: "/Degree_Convocation.webp",
     modalImages: [
+      "/Degree_Convocation.webp",
       "/Degree_Dinner.PNG",
       "/Degree_Class.webp",
       "/Degree_Coursemate.JPG",

@@ -38,7 +38,10 @@ import {
   Menu,
   X,
   Laptop,
-  Calculator
+  Calculator,
+  DollarSign,
+  Briefcase,
+  FileCheck
 } from "lucide-react";
 import GtaModal from "./GtaModal";
 import { ModeToggleSwitch, SoundMuteButton } from "./GtaLayout";
@@ -70,9 +73,11 @@ export interface SimpleCardItem {
   tags: string[];
   githubLinks?: { label: string; url: string }[];
   badgeLinks?: { label: string; url: string }[];
+  badgeUrl?: string;
   link?: string;
   demoUrl?: string;
   githubUrl?: string;
+  isCompact?: boolean;
 }
 
 // ABOUT CARDS DATA
@@ -187,6 +192,7 @@ const WORK_EXPERIENCES: SimpleCardItem[] = [
   },
   {
     id: "work-skechers",
+    isCompact: true,
     title: "SKECHERS RETAIL CREW",
     subtitle: "Sales Associate & Customer Service Crew (Jan 2024 – Feb 2024)",
     badge: "RETAIL CREW",
@@ -213,6 +219,7 @@ const WORK_EXPERIENCES: SimpleCardItem[] = [
   },
   {
     id: "work-ole",
+    isCompact: true,
     title: "OLE OLE BALI SERVICE CREW",
     subtitle: "Hospitality & Restaurant Service Staff (Mar 2021 – Oct 2021)",
     badge: "HOSPITALITY",
@@ -247,8 +254,9 @@ const EDUCATION_ITEMS: SimpleCardItem[] = [
     badgeColor: "bg-[#4a90e2]",
     badgeTextColor: "text-white",
     description: "Bachelor of Computer Science (Software Engineering) With Honors.",
-    image: "/Degree_Dinner.PNG",
+    image: "/Degree_Convocation.webp",
     modalImages: [
+      "/Degree_Convocation.webp",
       "/Degree_Dinner.PNG",
       "/Degree_Class.webp",
       "/Degree_Coursemate.JPG",
@@ -277,6 +285,7 @@ const EDUCATION_ITEMS: SimpleCardItem[] = [
   },
   {
     id: "edu-matrics",
+    isCompact: true,
     title: "ENGINEERING MATRICULATION",
     subtitle: "Kolej Matrikulasi Kejuruteraan Pahang (2020 – 2021)",
     badge: "CGPA 3.92",
@@ -302,6 +311,7 @@ const EDUCATION_ITEMS: SimpleCardItem[] = [
   },
   {
     id: "edu-high",
+    isCompact: true,
     title: "TECHNICAL HIGH SCHOOL (SM TEKNIK MELAKA)",
     subtitle: "Electrical & Electronic Engineering Stream (2018 – 2019)",
     badge: "7As SPM",
@@ -328,6 +338,7 @@ const EDUCATION_ITEMS: SimpleCardItem[] = [
   },
   {
     id: "edu-middle",
+    isCompact: true,
     title: "LOWER SECONDARY (SMK TAMAN MELAWATI)",
     subtitle: "Form 1 to Form 3 STEM Foundation (2015 – 2017)",
     badge: "PT3 DISTINCTION",
@@ -784,7 +795,7 @@ const FEATURED_PROJECTS: SimpleCardItem[] = [
   }
 ];
 
-// CERTS DATA
+// CERTS DATA (Synced 1:1 with GTA Mode CertsView)
 const CERTIFICATIONS_ITEMS: SimpleCardItem[] = [
   {
     id: "aws-cloud",
@@ -795,25 +806,31 @@ const CERTIFICATIONS_ITEMS: SimpleCardItem[] = [
     badgeTextColor: "text-black",
     description: "Officially certified by Amazon Web Services (AWS) in core cloud infrastructure.",
     image: "/Cert_Cloud.webp",
-    overview: "Officially certified AWS Cloud Practitioner (April 2026). Validates core cloud engineering knowledge across EC2 compute, S3 storage, RDS databases, VPC network isolation, IAM security policies, and cost optimization strategies.",
+    overview: "Successfully earned the official AWS Certified Cloud Practitioner certification in April 2026. Validates core cloud engineering knowledge across EC2 compute, S3 storage, RDS databases, VPC network isolation, IAM security policies, and cost optimization strategies.",
     highlights: [
       {
         title: "Cloud Architecture & Global Infrastructure",
-        desc: "AWS Global Regions, Availability Zones, Edge Locations, and Shared Responsibility Model.",
+        desc: "AWS Global Regions, Availability Zones, Edge Locations, and Shared Responsibility Security Model.",
         icon: <Cloud className="w-4 h-4 text-[#fabb15]" />
       },
       {
         title: "Core Infrastructure & Database Services",
-        desc: "EC2 virtual servers, S3 object storage, RDS databases, VPC networking, and IAM policies.",
+        desc: "EC2 virtual servers, S3 object storage, RDS relational databases, VPC networking, and IAM access controls.",
         icon: <Server className="w-4 h-4 text-[#00a8ff]" />
       },
       {
         title: "Security, Compliance & IAM Governance",
-        desc: "AWS KMS encryption, Security Groups, Network ACLs, IAM roles, and AWS WAF protection.",
+        desc: "AWS KMS key encryption, Security Groups, Network ACLs, IAM roles, and AWS WAF protective measures.",
         icon: <ShieldCheck className="w-4 h-4 text-[#2ecc71]" />
+      },
+      {
+        title: "Billing, Cost Management & Budgets",
+        desc: "AWS Cost Explorer, Budgets, Savings Plans, Reserved Instances, and Pricing Calculator strategies.",
+        icon: <DollarSign className="w-4 h-4 text-purple-400" />
       }
     ],
-    tags: ["AWS Cloud", "EC2 & S3", "IAM Security", "VPC Architecture", "CloudWatch"],
+    tags: ["AWS Cloud", "EC2 & S3", "IAM Security", "VPC Architecture", "CloudWatch", "Cost Optimization"],
+    badgeUrl: "https://www.credly.com/badges/a19f3ba4-96ce-404a-a085-b9701bf76496/linked_in_profile",
     link: "https://www.credly.com/badges/a19f3ba4-96ce-404a-a085-b9701bf76496/linked_in_profile",
     badgeLinks: [
       { label: "VERIFY CREDLY BADGE", url: "https://www.credly.com/badges/a19f3ba4-96ce-404a-a085-b9701bf76496/linked_in_profile" }
@@ -822,18 +839,18 @@ const CERTIFICATIONS_ITEMS: SimpleCardItem[] = [
   {
     id: "tosca-as1-as2",
     title: "TRICENTIS TOSCA AS1 & AS2",
-    subtitle: "Automation Specialist 1 & 2 Certifications (Mar 2026)",
+    subtitle: "Tricentis Tosca Automation Specialist 1 & 2 (Mar 2026)",
     badge: "AUTOMATION",
     badgeColor: "bg-[#4a90e2]",
     badgeTextColor: "text-white",
-    description: "Dual professional certifications in Tricentis Tosca test automation.",
+    description: "Dual professional certifications in Tricentis Tosca: AS1 (Web Application Testing) & AS2 (Centralized Test Data).",
     image: "/Gientech_Tosca.webp",
     modalImages: [
       "/Gientech_Tosca.webp",
       "/Gientech_Selenium.webp"
     ],
     modalImageTitle: "GALLERY / IMAGES",
-    overview: "Earned dual professional certifications from Tricentis Tosca: AS1 (Automating Web Application Testing) and AS2 (Optimizing Test Automation with Centralized Test Data). Demonstrates model-based test automation, dynamic test data management (TDS), and banking QA execution.",
+    overview: "Earned dual professional certifications from Tricentis Tosca in March 2026: Automating Web Application Testing (AS1) and Optimizing Test Automation with Centralized Test Data (AS2). Demonstrates high proficiency in model-based test automation, dynamic test data management (TDS), and banking QA execution.",
     highlights: [
       {
         title: "AS1: Automating Web Application Testing",
@@ -844,9 +861,19 @@ const CERTIFICATIONS_ITEMS: SimpleCardItem[] = [
         title: "AS2: Centralized Test Data Optimization",
         desc: "Dynamic Test Data Management (TDM), Test Data Service (TDS), and reusable data sheets.",
         icon: <Terminal className="w-4 h-4 text-[#00a8ff]" />
+      },
+      {
+        title: "Enterprise Quality Assurance & Banking QA",
+        desc: "Applied in enterprise banking projects (UOB) achieving 98% test stability and zero-failure codebases.",
+        icon: <Layers className="w-4 h-4 text-[#2ecc71]" />
+      },
+      {
+        title: "Automated Regression & API Execution",
+        desc: "Continuous regression test execution, test case documentation, and defect reporting workflows.",
+        icon: <FileCheck className="w-4 h-4 text-purple-400" />
       }
     ],
-    tags: ["Tricentis Tosca AS1", "Tricentis Tosca AS2", "Model-Based Testing", "Test Data Service (TDS)", "Automated Regression"],
+    tags: ["Tricentis Tosca AS1", "Tricentis Tosca AS2", "Model-Based Testing", "Test Data Management", "Regression QA"],
     badgeLinks: [
       { label: "VERIFY TOSCA AS1 BADGE", url: "https://academy.tricentis.com/share/gamification/badges/external/82ed3197-9658-4132-972f-25249ec9a79b?lang=en" },
       { label: "VERIFY TOSCA AS2 BADGE", url: "https://academy.tricentis.com/share/gamification/badges/external/e3b59e31-96fd-42ae-a31e-df04830930b9?lang=en" }
@@ -861,6 +888,7 @@ const CERTIFICATIONS_ITEMS: SimpleCardItem[] = [
     badgeTextColor: "text-white",
     description: "Officially certified with the full 8-course Google UX Design Professional Certificate covering user research, Figma prototyping, dynamic web UI, social good UX, and career readiness.",
     image: "/Cert_Google_UX.webp",
+    badgeUrl: "https://coursera.org/share/6f2e8634c90f95a73015407e37009484",
     modalImages: ["/Cert_Google_UX.webp"],
     modalImageTitle: "OFFICIAL GOOGLE UX DESIGN PROFESSIONAL CERTIFICATE",
     overview: "Successfully earned the comprehensive Google UX Design Professional Certificate (8 Courses developed by Google). Fully equipped with end-to-end UX/UI competencies: empathizing with users, defining pain points, ideating design solutions, creating wireframes and interactive high-fidelity prototypes in Figma, conducting usability studies, designing dynamic responsive web interfaces, and building portfolio-ready social good applications.",
@@ -873,7 +901,7 @@ const CERTIFICATIONS_ITEMS: SimpleCardItem[] = [
       {
         title: "Empathize, Define & Ideate Process",
         desc: "Conducting user interviews, creating user personas, mapping user journeys, and problem statement definition.",
-        icon: <BookOpen className="w-4 h-4 text-[#00a8ff]" />
+        icon: <Briefcase className="w-4 h-4 text-[#00a8ff]" />
       },
       {
         title: "Wireframing & Low-Fidelity Prototyping",
@@ -920,26 +948,73 @@ const CERTIFICATIONS_ITEMS: SimpleCardItem[] = [
     highlights: [
       {
         title: "Strategic Analysis (Cinergi)",
-        desc: "Authored a comprehensive business report and formal executive memo demonstrating corporate analysis skills.",
+        desc: "Authored a comprehensive business report and formal executive memo, demonstrating professional technical writing and corporate analysis skills.",
         icon: <FileText className="w-4 h-4 text-[#fabb15]" />
       },
       {
         title: "Data Visualization (Grab)",
-        desc: "Processed datasets using Microsoft Excel pivot tables and charts to identify trends and data-driven solutions.",
+        desc: "Processed large datasets using Microsoft Excel, developing pivot tables and pivot charts to identify trends and provide data-driven solutions.",
         icon: <BarChart3 className="w-4 h-4 text-[#00a8ff]" />
       },
       {
         title: "Customer Centricity (Maybank)",
-        desc: "Developed a comprehensive customer persona for Maybank to tailor a balanced-loan pitch focusing on stakeholder persuasion.",
-        icon: <Users className="w-4 h-4 text-[#2ecc71]" />
+        desc: "Developed a comprehensive customer persona for Maybank to tailor a balanced-loan pitch, focusing on stakeholder needs and persuasion.",
+        icon: <Briefcase className="w-4 h-4 text-[#2ecc71]" />
+      },
+      {
+        title: "Digital Innovation (IHH Healthcare)",
+        desc: "Designed detailed employee onboarding workflows and utilized GenAI video tools to automate training content generation.",
+        icon: <Award className="w-4 h-4 text-purple-400" />
       },
       {
         title: "Data Analytics Capstone (Infini)",
-        desc: "Data analytics using Jupyter Notebook and Power BI on 1.4 Million rows of raw data applying K-Means Clustering.",
-        icon: <Building2 className="w-4 h-4 text-purple-400" />
+        desc: "Data analytics using Jupyter Notebook and Power BI on 1.4 Million rows of raw data, applying K-Means Clustering and interactive dashboards.",
+        icon: <Building2 className="w-4 h-4 text-[#fabb15]" />
       }
     ],
     tags: ["Strategic Analysis", "Excel Visualization", "Customer Personas", "GenAI Video Tools", "Power BI", "K-Means Clustering"]
+  },
+  {
+    id: "degree",
+    title: "SOFTWARE ENGINEERING DEGREE",
+    subtitle: "Bachelor of Computer Science (Software Engineering) with Honours",
+    badge: "DEGREE",
+    badgeColor: "bg-[#4a90e2]",
+    badgeTextColor: "text-white",
+    description: "Universiti Malaysia Pahang Al-Sultan Abdullah (UMPSA). Specializing in Full-Stack Architecture, Machine Learning, and Software QA.",
+    image: "/Degree_Convocation.webp",
+    modalImages: [
+      "/Degree_Convocation.webp",
+      "/Degree_Dinner.PNG",
+      "/Degree_Class.webp",
+      "/Degree_Coursemate.JPG",
+      "/Degree_Formal.webp"
+    ],
+    modalImageTitle: "GALLERY / IMAGES",
+    overview: "Bachelor of Computer Science (Software Engineering) with Honours at Universiti Malaysia Pahang Al-Sultan Abdullah (UMPSA, Pekan). Specialized degree curriculum focusing on enterprise full-stack development, database architecture, machine learning integration, software testing methodologies, and UI/UX design.",
+    highlights: [
+      {
+        title: "Software Engineering & Data Structures",
+        desc: "Object-oriented programming (OOP), data structures, algorithms, relational database engineering (MySQL/MariaDB), and software architecture.",
+        icon: <GraduationCap className="w-4 h-4 text-[#fabb15]" />
+      },
+      {
+        title: "Degree Final Year Project & Thesis (AutoMate)",
+        desc: "Architected API-driven AutoMate platform with Decision Tree AI model (96% prediction accuracy) and authored formal degree research thesis.",
+        icon: <Laptop className="w-4 h-4 text-[#00a8ff]" />
+      },
+      {
+        title: "Full-Stack Development & UI/UX Design",
+        desc: "Designing responsive interfaces in Figma (20+ wireframes) and engineering full-stack applications with Laravel, React, and REST APIs.",
+        icon: <Code2 className="w-4 h-4 text-[#2ecc71]" />
+      },
+      {
+        title: "Software Quality Assurance & Testing",
+        desc: "Specialized coursework and practical implementation in automated test execution, Selenium WebDriver, Tricentis Tosca, and unit testing.",
+        icon: <ShieldCheck className="w-4 h-4 text-purple-400" />
+      }
+    ],
+    tags: ["Software Engineering", "Full-Stack Web Dev", "System Architecture", "Laravel & React", "Machine Learning", "Software QA"]
   }
 ];
 
@@ -1058,55 +1133,57 @@ export default function SimpleView() {
       {/* ------------------------------------------------------------- */}
       {/* DESKTOP RECRUITER NAVIGATION HEADER (lg and up) */}
       {/* ------------------------------------------------------------- */}
-      <header className="hidden lg:flex sticky top-0 z-40 bg-black/90 backdrop-blur-md border-b border-white/10 px-4 sm:px-8 py-3.5 items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
-          {/* Pricedown Emblem Badge */}
-          <div className="w-8 h-8 bg-gradient-to-br from-[#fabb15] to-[#c79207] text-black font-gta font-bold flex items-center justify-center text-xl rounded-sm shadow-md">
-            H
-          </div>
-          <div>
-            <div className="font-gta text-white text-base sm:text-xl tracking-wider leading-none">
-              HAZEEQ NAJMUDDIN
+      <header className="hidden lg:block sticky top-0 z-40 bg-black/90 backdrop-blur-md border-b border-white/10 py-3.5">
+        <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            {/* Pricedown Emblem Badge */}
+            <div className="w-8 h-8 bg-gradient-to-br from-[#fabb15] to-[#c79207] text-black font-gta font-bold flex items-center justify-center text-xl rounded-sm shadow-md">
+              H
             </div>
-            <div className="text-[10px] sm:text-xs text-[#fabb15] font-bold tracking-widest uppercase">
-              SIMPLE MODE
+            <div>
+              <div className="font-gta text-white text-base sm:text-xl tracking-wider leading-none">
+                HAZEEQ NAJMUDDIN
+              </div>
+              <div className="text-[10px] sm:text-xs text-[#fabb15] font-bold tracking-widest uppercase">
+                SIMPLE MODE
+              </div>
             </div>
           </div>
-        </div>
 
-        {/* Center Quick Jump Section Pills */}
-        <nav className="flex items-center gap-1 xl:gap-2 py-1">
-          {SIMPLE_NAV_SECTIONS.map((sec) => {
-            const isActive = activeSection === sec.id;
-            return (
-              <motion.button
-                key={sec.id}
-                onClick={() => scrollToSection(sec.id)}
-                whileHover={{ scale: 1.04 }}
-                whileTap={{ scale: 0.95 }}
-                className={`relative px-3.5 sm:px-4 py-1.5 font-gta tracking-wider text-sm sm:text-base font-bold select-none cursor-pointer transition-colors duration-200 ${
-                  isActive
-                    ? "text-black"
-                    : "text-gray-300 hover:text-white"
-                }`}
-              >
-                {isActive && (
-                  <motion.div
-                    layoutId="activeSimpleSectionPill"
-                    transition={{ type: "spring", stiffness: 450, damping: 32 }}
-                    className="absolute inset-0 bg-[#fabb15] rounded-sm shadow-md z-0"
-                  />
-                )}
-                <span className="relative z-10">{sec.label}</span>
-              </motion.button>
-            );
-          })}
-        </nav>
+          {/* Center Quick Jump Section Pills */}
+          <nav className="flex items-center gap-1 xl:gap-2 py-1">
+            {SIMPLE_NAV_SECTIONS.map((sec) => {
+              const isActive = activeSection === sec.id;
+              return (
+                <motion.button
+                  key={sec.id}
+                  onClick={() => scrollToSection(sec.id)}
+                  whileHover={{ scale: 1.04 }}
+                  whileTap={{ scale: 0.95 }}
+                  className={`relative px-3.5 sm:px-4 py-1.5 font-gta tracking-wider text-sm sm:text-base font-bold select-none cursor-pointer transition-colors duration-200 ${
+                    isActive
+                      ? "text-black"
+                      : "text-gray-300 hover:text-white"
+                  }`}
+                >
+                  {isActive && (
+                    <motion.div
+                      layoutId="activeSimpleSectionPill"
+                      transition={{ type: "spring", stiffness: 450, damping: 32 }}
+                      className="absolute inset-0 bg-[#fabb15] rounded-sm shadow-md z-0"
+                    />
+                  )}
+                  <span className="relative z-10">{sec.label}</span>
+                </motion.button>
+              );
+            })}
+          </nav>
 
-        {/* Right Toggle Back to GTA Interactive Mode & Mute Button */}
-        <div className="flex items-center gap-2 shrink-0">
-          <SoundMuteButton />
-          <ModeToggleSwitch isSimpleMode={true} />
+          {/* Right Toggle Back to GTA Interactive Mode & Mute Button */}
+          <div className="flex items-center gap-2 shrink-0">
+            <SoundMuteButton />
+            <ModeToggleSwitch isSimpleMode={true} />
+          </div>
         </div>
       </header>
 
@@ -1283,78 +1360,104 @@ export default function SimpleView() {
         </AnimatePresence>
       </div>
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-20 lg:pt-10 space-y-16 sm:space-y-24">
+      <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 pt-20 lg:pt-10 space-y-16 sm:space-y-20">
 
         {/* ------------------------------------------------------------- */}
         {/* SECTION 1: HERO / RECRUITER SUMMARY (#about) */}
         {/* ------------------------------------------------------------- */}
-        <section id="about" className="pt-4 scroll-mt-20">
-          <div className="relative overflow-hidden rounded-md border-2 border-white/20 bg-gradient-to-r from-black via-[#141414] to-black p-6 sm:p-10 shadow-2xl">
+        <section id="about" className="pt-2 scroll-mt-20">
+          <div className="relative overflow-hidden rounded-md border-2 border-white/20 bg-gradient-to-r from-black via-[#141414] to-black p-6 sm:p-8 lg:p-10 shadow-2xl">
             <div className="absolute top-0 right-0 -mt-10 -mr-10 w-80 h-80 bg-[#fabb15]/10 rounded-full blur-3xl pointer-events-none" />
 
-            <div className="relative z-10 space-y-6">
-              <div className="space-y-2">
-                <h1 className="font-gta text-4xl sm:text-6xl md:text-7xl text-white tracking-tight leading-none drop-shadow-md">
-                  MUHAMMAD HAZEEQ NAJMUDDIN
-                </h1>
-                <p className="text-gray-300 text-base sm:text-xl font-medium max-w-3xl">
-                  Full-Stack Software Engineer & Software Quality Assurance Specialist
+            <div className="relative z-10 grid grid-cols-1 xl:grid-cols-12 gap-8 items-center">
+              <div className="xl:col-span-8 space-y-5">
+                <div className="space-y-2">
+                  <h1 className="font-gta text-4xl sm:text-6xl md:text-7xl text-white tracking-tight leading-none drop-shadow-md">
+                    MUHAMMAD HAZEEQ NAJMUDDIN
+                  </h1>
+                  <p className="text-gray-300 text-base sm:text-xl font-medium">
+                    Full-Stack Software Engineer & Software Quality Assurance Specialist
+                  </p>
+                </div>
+
+                <p className="text-gray-300 text-sm sm:text-base leading-relaxed max-w-4xl font-normal">
+                  Software Engineering honors graduate from <span className="text-[#fabb15] font-semibold">Universiti Malaysia Pahang Al-Sultan Abdullah (UMPSA)</span> with corporate experience in <span className="text-white font-semibold">GienTech (UOB Intermark)</span> delivering automated test execution pipelines (Perfecto Cloud, Selenium, Tosca, Maven). Experienced full-stack developer in Laravel, React, Next.js, and Flutter cross-platform applications.
                 </p>
+
+                {/* Recruiter Action Buttons */}
+                <div className="flex flex-wrap items-center gap-3 pt-1">
+                  <a
+                    href="/Resume_Muhammad Hazeeq Najmuddin Roshidi.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-5 py-2.5 bg-[#fabb15] hover:bg-[#e0a710] text-black font-gta text-sm sm:text-base font-bold tracking-wider rounded-sm shadow-lg flex items-center gap-2 transition-all hover:scale-105"
+                  >
+                    <Download className="w-4 h-4" />
+                    <span>DOWNLOAD RESUME (PDF)</span>
+                  </a>
+
+                  <a
+                    href="https://wa.me/601124759458?text=Hi%20Hazeeq,%20I'm%20reaching%20out%20from%20your%20portfolio!"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-5 py-2.5 bg-[#25d366] hover:bg-[#20bd5a] text-black font-gta text-sm sm:text-base font-bold tracking-wider rounded-sm shadow-lg flex items-center gap-2 transition-all hover:scale-105"
+                  >
+                    <Send className="w-4 h-4" />
+                    <span>WHATSAPP DIRECT</span>
+                  </a>
+
+                  <a
+                    href="mailto:hazeeqnajmuddin@gmail.com?subject=Hello%20Hazeeq"
+                    className="px-4 py-2.5 bg-white/10 hover:bg-white/20 text-white font-gta text-sm font-bold tracking-wider rounded-sm border border-white/20 flex items-center gap-2 transition-colors"
+                  >
+                    <Mail className="w-4 h-4 text-[#fabb15]" />
+                    <span>EMAIL INBOX</span>
+                  </a>
+
+                  <a
+                    href="https://www.linkedin.com/in/hazeeqnajmuddin"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-4 py-2.5 bg-[#0077b5]/20 hover:bg-[#0077b5]/30 text-[#0077b5] font-gta text-sm font-bold tracking-wider rounded-sm border border-[#0077b5]/40 flex items-center gap-2 transition-colors"
+                  >
+                    <ExternalLink className="w-4 h-4" />
+                    <span>LINKEDIN</span>
+                  </a>
+
+                  <a
+                    href="https://github.com/hazeeqnajmuddin"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-4 py-2.5 bg-white/10 hover:bg-white/20 text-white font-gta text-sm font-bold tracking-wider rounded-sm border border-white/20 flex items-center gap-2 transition-colors"
+                  >
+                    <ExternalLink className="w-4 h-4" />
+                    <span>GITHUB</span>
+                  </a>
+                </div>
               </div>
 
-              <p className="text-gray-300 text-sm sm:text-base leading-relaxed max-w-4xl font-normal">
-                Software Engineering honors graduate from <span className="text-[#fabb15] font-semibold">Universiti Malaysia Pahang Al-Sultan Abdullah (UMPSA)</span> with corporate internship experience in <span className="text-white font-semibold">GienTech (UOB Intermark)</span> delivering automated test execution pipelines (Perfecto Cloud, Selenium, Tosca, Maven). Experienced full-stack developer in Laravel, React, Next.js, and Flutter cross-platform applications.
-              </p>
-
-              {/* Recruiter Action Buttons */}
-              <div className="flex flex-wrap items-center gap-3 pt-2">
-                <a
-                  href="/Resume_Muhammad Hazeeq Najmuddin Roshidi.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-5 py-2.5 bg-[#fabb15] hover:bg-[#e0a710] text-black font-gta text-sm sm:text-base font-bold tracking-wider rounded-sm shadow-lg flex items-center gap-2 transition-all hover:scale-105"
-                >
-                  <Download className="w-4 h-4" />
-                  <span>DOWNLOAD RESUME (PDF)</span>
-                </a>
-
-                <a
-                  href="https://wa.me/601124759458?text=Hi%20Hazeeq,%20I'm%20reaching%20out%20from%20your%20portfolio!"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-5 py-2.5 bg-[#25d366] hover:bg-[#20bd5a] text-black font-gta text-sm sm:text-base font-bold tracking-wider rounded-sm shadow-lg flex items-center gap-2 transition-all hover:scale-105"
-                >
-                  <Send className="w-4 h-4" />
-                  <span>WHATSAPP DIRECT</span>
-                </a>
-
-                <a
-                  href="mailto:hazeeqnajmuddin@gmail.com?subject=Hello%20Hazeeq"
-                  className="px-4 py-2.5 bg-white/10 hover:bg-white/20 text-white font-gta text-sm font-bold tracking-wider rounded-sm border border-white/20 flex items-center gap-2 transition-colors"
-                >
-                  <Mail className="w-4 h-4 text-[#fabb15]" />
-                  <span>EMAIL INBOX</span>
-                </a>
-
-                <a
-                  href="https://www.linkedin.com/in/hazeeqnajmuddin"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-4 py-2.5 bg-[#0077b5]/20 hover:bg-[#0077b5]/30 text-[#0077b5] font-gta text-sm font-bold tracking-wider rounded-sm border border-[#0077b5]/40 flex items-center gap-2 transition-colors"
-                >
-                  <ExternalLink className="w-4 h-4" />
-                  <span>LINKEDIN</span>
-                </a>
-
-                <a
-                  href="https://github.com/hazeeqnajmuddin"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-4 py-2.5 bg-white/10 hover:bg-white/20 text-white font-gta text-sm font-bold tracking-wider rounded-sm border border-white/20 flex items-center gap-2 transition-colors"
-                >
-                  <ExternalLink className="w-4 h-4" />
-                  <span>GITHUB</span>
-                </a>
+              {/* Right-Side Quick Snapshot Cards utilizing wide desktop space */}
+              <div className="xl:col-span-4 grid grid-cols-2 gap-3">
+                <div className="bg-white/[0.04] border border-white/10 hover:border-[#fabb15]/40 rounded-sm p-3.5 transition-colors">
+                  <div className="text-[10px] text-[#fabb15] font-bold tracking-widest uppercase">CURRENT ROLE</div>
+                  <div className="font-gta text-lg text-white tracking-wide uppercase mt-0.5 leading-tight">Test Analyst Associate</div>
+                  <div className="text-gray-400 text-xs mt-1">GienTech @ UOB Intermark</div>
+                </div>
+                <div className="bg-white/[0.04] border border-white/10 hover:border-[#00a8ff]/40 rounded-sm p-3.5 transition-colors">
+                  <div className="text-[10px] text-[#00a8ff] font-bold tracking-widest uppercase">HONOURS DEGREE</div>
+                  <div className="font-gta text-lg text-white tracking-wide uppercase mt-0.5 leading-tight">Software Engineering</div>
+                  <div className="text-gray-400 text-xs mt-1">UMPSA Bachelor&apos;s (Hons)</div>
+                </div>
+                <div className="bg-white/[0.04] border border-white/10 hover:border-[#2ecc71]/40 rounded-sm p-3.5 transition-colors">
+                  <div className="text-[10px] text-[#2ecc71] font-bold tracking-widest uppercase">CORE TECH STACK</div>
+                  <div className="font-gta text-lg text-white tracking-wide uppercase mt-0.5 leading-tight">Full-Stack & QA</div>
+                  <div className="text-gray-400 text-xs mt-1">Laravel, Next.js, Tosca, Selenium</div>
+                </div>
+                <div className="bg-white/[0.04] border border-white/10 hover:border-purple-400/40 rounded-sm p-3.5 transition-colors">
+                  <div className="text-[10px] text-purple-400 font-bold tracking-widest uppercase">VERIFIED CERTS</div>
+                  <div className="font-gta text-lg text-white tracking-wide uppercase mt-0.5 leading-tight">AWS, Tosca & Google</div>
+                  <div className="text-gray-400 text-xs mt-1">Cloud, AS1/AS2 & 8-Course UX</div>
+                </div>
               </div>
             </div>
           </div>
@@ -1363,7 +1466,7 @@ export default function SimpleView() {
         {/* ------------------------------------------------------------- */}
         {/* SECTION 2: WORK EXPERIENCES (#work) */}
         {/* ------------------------------------------------------------- */}
-        <section id="work" className="scroll-mt-20 space-y-6">
+        <section id="work" className="scroll-mt-20 space-y-5">
           <div className="flex items-center gap-3 border-b border-white/10 pb-3">
             <div className="w-3 h-8 bg-[#fabb15] rounded-sm shrink-0" />
             <h2 className="font-gta text-2xl sm:text-4xl text-white tracking-wider uppercase">
@@ -1371,14 +1474,15 @@ export default function SimpleView() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            {WORK_EXPERIENCES.map((work) => (
+          {/* Main Software & QA Career Progression (Primary Featured Cards) */}
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+            {WORK_EXPERIENCES.filter((w) => !w.isCompact).map((work) => (
               <div
                 key={work.id}
                 onClick={() => setSelectedCard(work)}
                 className="group relative bg-[#141414] border border-white/15 hover:border-[#fabb15] rounded-sm overflow-hidden transition-all duration-200 cursor-pointer flex flex-col justify-between shadow-lg hover:shadow-2xl"
               >
-                <div className="relative h-44 w-full overflow-hidden">
+                <div className="relative h-48 w-full overflow-hidden">
                   <img
                     src={work.image}
                     alt={work.title}
@@ -1387,7 +1491,7 @@ export default function SimpleView() {
                   <div className="absolute inset-0 bg-gradient-to-t from-[#141414] via-black/40 to-transparent" />
 
                   {work.badge && (
-                    <div className={`absolute top-2 left-2 px-2 py-0.5 text-[10px] font-bold tracking-wider rounded-sm ${work.badgeColor} ${work.badgeTextColor}`}>
+                    <div className={`absolute top-2.5 left-2.5 px-2 py-0.5 text-[10px] font-bold tracking-wider rounded-sm ${work.badgeColor} ${work.badgeTextColor}`}>
                       {work.badge}
                     </div>
                   )}
@@ -1425,6 +1529,57 @@ export default function SimpleView() {
               </div>
             ))}
           </div>
+
+          {/* Earlier Part-Time & Customer Service Roles (Compact Secondary Cards) */}
+          <div className="pt-2 space-y-2.5">
+            <div className="text-[11px] font-bold tracking-widest uppercase text-gray-400 flex items-center gap-2">
+              <span>EARLIER PART-TIME & SERVICE EXPERIENCE</span>
+              <div className="h-[1px] flex-1 bg-white/10" />
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+              {WORK_EXPERIENCES.filter((w) => w.isCompact).map((work) => (
+                <div
+                  key={work.id}
+                  onClick={() => setSelectedCard(work)}
+                  className="group bg-[#121212] border border-white/10 hover:border-[#fabb15]/60 rounded-sm p-3 flex items-center gap-3.5 transition-all duration-200 cursor-pointer shadow"
+                >
+                  <div className="relative w-16 h-16 sm:w-20 sm:h-16 rounded-sm overflow-hidden shrink-0 border border-white/10">
+                    <img
+                      src={work.image}
+                      alt={work.title}
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </div>
+
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2 min-w-0">
+                        <h3 className="font-gta text-base sm:text-lg text-white tracking-wide uppercase truncate group-hover:text-[#fabb15] transition-colors">
+                          {work.title}
+                        </h3>
+                        {work.badge && (
+                          <span className={`hidden sm:inline-block px-1.5 py-0.5 text-[9px] font-bold tracking-wider rounded-sm shrink-0 ${work.badgeColor} ${work.badgeTextColor}`}>
+                            {work.badge}
+                          </span>
+                        )}
+                      </div>
+                      <span className="text-gray-500 text-[11px] font-medium flex items-center gap-1 group-hover:text-[#fabb15] transition-colors shrink-0">
+                        <span className="hidden sm:inline">INSPECT</span>
+                        <ExternalLink className="w-3 h-3" />
+                      </span>
+                    </div>
+                    <p className="text-gray-400 text-[11px] font-medium truncate">
+                      {work.subtitle}
+                    </p>
+                    <p className="text-gray-500 text-xs truncate mt-0.5">
+                      {work.description}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
         </section>
 
         {/* ------------------------------------------------------------- */}
@@ -1438,32 +1593,33 @@ export default function SimpleView() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            {EDUCATION_ITEMS.map((edu) => (
+          <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-stretch">
+            {/* Primary Spotlight Card: Software Engineering Honours Degree */}
+            {EDUCATION_ITEMS.filter((e) => !e.isCompact).map((edu) => (
               <div
                 key={edu.id}
                 onClick={() => setSelectedCard(edu)}
-                className="group relative bg-[#141414] border border-white/15 hover:border-[#00a8ff] rounded-sm overflow-hidden transition-all duration-200 cursor-pointer flex flex-col justify-between shadow-lg"
+                className="xl:col-span-7 group relative bg-[#141414] border border-white/15 hover:border-[#00a8ff] rounded-sm overflow-hidden transition-all duration-200 cursor-pointer flex flex-col justify-between shadow-lg"
               >
-                <div className="relative h-44 w-full overflow-hidden">
+                <div className="relative h-56 sm:h-64 w-full overflow-hidden">
                   <img
                     src={edu.image}
                     alt={edu.title}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#141414] via-black/40 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#141414] via-black/35 to-transparent" />
 
                   {edu.badge && (
-                    <div className={`absolute top-2 left-2 px-2 py-0.5 text-[10px] font-bold tracking-wider rounded-sm ${edu.badgeColor} ${edu.badgeTextColor}`}>
+                    <div className={`absolute top-2.5 left-2.5 px-2.5 py-0.5 text-[10px] font-bold tracking-wider rounded-sm ${edu.badgeColor} ${edu.badgeTextColor}`}>
                       {edu.badge}
                     </div>
                   )}
                 </div>
 
-                <div className="p-5 space-y-3 flex-1 flex flex-col justify-between">
-                  <div className="space-y-2">
+                <div className="p-5 sm:p-6 space-y-4 flex-1 flex flex-col justify-between">
+                  <div className="space-y-3">
                     <div className="flex items-center justify-between gap-2">
-                      <h3 className="font-gta text-xl text-white tracking-wide uppercase group-hover:text-[#00a8ff] transition-colors">
+                      <h3 className="font-gta text-2xl sm:text-3xl text-white tracking-wide uppercase group-hover:text-[#00a8ff] transition-colors">
                         {edu.title}
                       </h3>
                       <span className="text-gray-400 text-xs font-medium flex items-center gap-1 group-hover:text-[#00a8ff] transition-colors shrink-0">
@@ -1472,16 +1628,31 @@ export default function SimpleView() {
                       </span>
                     </div>
 
-                    <p className="text-[#00a8ff] text-xs font-semibold">
+                    <p className="text-[#00a8ff] text-xs sm:text-sm font-semibold">
                       {edu.subtitle}
                     </p>
 
-                    <p className="text-gray-300 text-xs sm:text-sm line-clamp-3 font-normal">
+                    <p className="text-gray-300 text-xs sm:text-sm leading-relaxed font-normal">
                       {edu.overview}
                     </p>
+
+                    {/* Key Degree Highlights visible directly on spotlight card */}
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2">
+                      {edu.highlights.map((hl) => (
+                        <div key={hl.title} className="bg-white/[0.03] border border-white/10 rounded-sm p-2.5 space-y-1">
+                          <div className="flex items-center gap-1.5 text-white text-xs font-bold">
+                            {hl.icon}
+                            <span className="truncate">{hl.title}</span>
+                          </div>
+                          <p className="text-gray-400 text-[11px] line-clamp-2 leading-snug">
+                            {hl.desc}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
                   </div>
 
-                  <div className="flex flex-wrap gap-1.5 pt-4 border-t border-white/10 mt-4">
+                  <div className="flex flex-wrap gap-1.5 pt-4 border-t border-white/10">
                     {edu.tags.map((tag) => (
                       <span key={tag} className="px-2 py-0.5 bg-white/5 border border-white/10 text-gray-300 text-[10px] font-medium rounded-sm">
                         {tag}
@@ -1491,6 +1662,51 @@ export default function SimpleView() {
                 </div>
               </div>
             ))}
+
+            {/* Smaller Compact Cards: Matriculation & Secondary Schools */}
+            <div className="xl:col-span-5 grid grid-cols-1 md:grid-cols-3 xl:grid-cols-1 gap-3.5">
+              {EDUCATION_ITEMS.filter((e) => e.isCompact).map((edu) => (
+                <div
+                  key={edu.id}
+                  onClick={() => setSelectedCard(edu)}
+                  className="group bg-[#121212] border border-white/12 hover:border-[#00a8ff]/70 rounded-sm p-3.5 flex items-center gap-4 transition-all duration-200 cursor-pointer shadow"
+                >
+                  <div className="relative w-20 h-20 sm:w-24 sm:h-24 xl:w-24 xl:h-24 rounded-sm overflow-hidden shrink-0 border border-white/10">
+                    <img
+                      src={edu.image}
+                      alt={edu.title}
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </div>
+
+                  <div className="flex-1 min-w-0 space-y-1">
+                    <div className="flex items-center justify-between gap-2">
+                      {edu.badge && (
+                        <span className={`px-1.5 py-0.5 text-[9px] font-bold tracking-wider rounded-sm ${edu.badgeColor} ${edu.badgeTextColor}`}>
+                          {edu.badge}
+                        </span>
+                      )}
+                      <span className="text-gray-500 text-[11px] font-medium flex items-center gap-1 group-hover:text-[#00a8ff] transition-colors shrink-0 ml-auto">
+                        <span>INSPECT</span>
+                        <ExternalLink className="w-3 h-3" />
+                      </span>
+                    </div>
+
+                    <h3 className="font-gta text-base sm:text-lg text-white tracking-wide uppercase leading-tight group-hover:text-[#00a8ff] transition-colors line-clamp-1">
+                      {edu.title}
+                    </h3>
+
+                    <p className="text-[#00a8ff] text-[11px] font-semibold truncate">
+                      {edu.subtitle}
+                    </p>
+
+                    <p className="text-gray-400 text-xs line-clamp-2 font-normal leading-snug">
+                      {edu.overview}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
 
@@ -1505,7 +1721,7 @@ export default function SimpleView() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {FEATURED_PROJECTS.map((project) => (
               <div
                 key={project.id}
@@ -1567,59 +1783,91 @@ export default function SimpleView() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            {CERTIFICATIONS_ITEMS.map((cert) => (
-              <div
-                key={cert.id}
-                onClick={() => setSelectedCard(cert)}
-                className="group relative bg-[#141414] border border-white/15 hover:border-purple-400 rounded-sm overflow-hidden transition-all duration-200 cursor-pointer flex flex-col justify-between shadow-lg"
-              >
-                <div className="relative h-44 w-full overflow-hidden">
-                  <img
-                    src={cert.image}
-                    alt={cert.title}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#141414] via-black/40 to-transparent" />
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 xl:grid-flow-dense gap-5">
+            {CERTIFICATIONS_ITEMS.map((cert) => {
+              const isWideCert = cert.id === "google-ux";
+              const hasBadges = Boolean(cert.badgeLinks && cert.badgeLinks.length > 0);
 
-                  {cert.badge && (
-                    <div className={`absolute top-2 left-2 px-2 py-0.5 text-[10px] font-bold tracking-wider rounded-sm ${cert.badgeColor} ${cert.badgeTextColor}`}>
-                      {cert.badge}
-                    </div>
-                  )}
-                </div>
+              return (
+                <div
+                  key={cert.id}
+                  onClick={() => setSelectedCard(cert)}
+                  className={`group relative bg-[#141414] border border-white/15 hover:border-purple-400 rounded-sm overflow-hidden transition-all duration-200 cursor-pointer flex flex-col justify-between shadow-lg ${
+                    isWideCert ? "md:col-span-2 xl:col-span-2" : ""
+                  }`}
+                >
+                  <div className={`relative w-full overflow-hidden ${isWideCert ? "h-52 sm:h-60" : "h-48"}`}>
+                    <img
+                      src={cert.image}
+                      alt={cert.title}
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#141414] via-black/40 to-transparent" />
 
-                <div className="p-5 space-y-3 flex-1 flex flex-col justify-between">
-                  <div className="space-y-2">
-                    <div className="flex items-center justify-between gap-2">
-                      <h3 className="font-gta text-xl text-white tracking-wide uppercase group-hover:text-purple-400 transition-colors">
-                        {cert.title}
-                      </h3>
-                      <span className="text-purple-400 text-xs font-medium flex items-center gap-1 group-hover:underline shrink-0">
-                        <span>VERIFY</span>
-                        <ExternalLink className="w-3.5 h-3.5" />
-                      </span>
-                    </div>
-
-                    <p className="text-purple-400 text-xs font-semibold">
-                      {cert.subtitle}
-                    </p>
-
-                    <p className="text-gray-300 text-xs sm:text-sm line-clamp-3 font-normal">
-                      {cert.overview}
-                    </p>
+                    {cert.badge && (
+                      <div className={`absolute top-2.5 left-2.5 px-2 py-0.5 text-[10px] font-bold tracking-wider rounded-sm ${cert.badgeColor} ${cert.badgeTextColor}`}>
+                        {cert.badge}
+                      </div>
+                    )}
                   </div>
 
-                  <div className="flex flex-wrap gap-1.5 pt-4 border-t border-white/10 mt-4">
-                    {cert.tags.map((tag) => (
-                      <span key={tag} className="px-2 py-0.5 bg-white/5 border border-white/10 text-gray-300 text-[10px] font-medium rounded-sm">
-                        {tag}
-                      </span>
-                    ))}
+                  <div className="p-5 space-y-3 flex-1 flex flex-col justify-between">
+                    <div className="space-y-2.5">
+                      <div className="flex items-center justify-between gap-2">
+                        <h3 className="font-gta text-xl text-white tracking-wide uppercase group-hover:text-purple-400 transition-colors">
+                          {cert.title}
+                        </h3>
+                        <span className="text-purple-400 text-xs font-medium flex items-center gap-1 group-hover:underline shrink-0">
+                          <span>{hasBadges ? "VERIFY" : "INSPECT"}</span>
+                          <ExternalLink className="w-3.5 h-3.5" />
+                        </span>
+                      </div>
+
+                      <p className="text-purple-400 text-xs font-semibold">
+                        {cert.subtitle}
+                      </p>
+
+                      <p className="text-gray-300 text-xs sm:text-sm line-clamp-3 font-normal">
+                        {cert.overview}
+                      </p>
+
+                      {/* Direct Clickable Credential & Sub-Certificate Verification Links */}
+                      {cert.badgeLinks && cert.badgeLinks.length > 0 && (
+                        <div className="pt-2 space-y-1.5">
+                          <div className="text-[10px] font-bold tracking-widest uppercase text-gray-400">
+                            VERIFIED CREDENTIALS ({cert.badgeLinks.length})
+                          </div>
+                          <div className="flex flex-wrap gap-1.5">
+                            {cert.badgeLinks.map((badgeLink) => (
+                              <a
+                                key={badgeLink.url}
+                                href={badgeLink.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onClick={(e) => e.stopPropagation()}
+                                className="px-2.5 py-1 bg-purple-500/15 hover:bg-purple-500/30 border border-purple-400/35 hover:border-purple-400 text-purple-200 hover:text-white text-[10px] font-bold tracking-wider rounded-sm inline-flex items-center gap-1.5 transition-colors"
+                              >
+                                <ShieldCheck className="w-3 h-3 text-purple-400 shrink-0" />
+                                <span>{badgeLink.label.replace(/^VERIFY\s+/i, "")}</span>
+                                <ExternalLink className="w-2.5 h-2.5 opacity-80 shrink-0" />
+                              </a>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="flex flex-wrap gap-1.5 pt-4 border-t border-white/10 mt-4">
+                      {cert.tags.map((tag) => (
+                        <span key={tag} className="px-2 py-0.5 bg-white/5 border border-white/10 text-gray-300 text-[10px] font-medium rounded-sm">
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </section>
 
@@ -1634,7 +1882,7 @@ export default function SimpleView() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
             {LIFE_ITEMS.map((life) => (
               <div
                 key={life.id}
@@ -1776,7 +2024,7 @@ export default function SimpleView() {
       {/* ------------------------------------------------------------- */}
       {/* RECRUITER FOOTER */}
       {/* ------------------------------------------------------------- */}
-      <footer className="mt-20 border-t border-white/10 pt-8 pb-12 px-4 sm:px-6 text-center space-y-4 max-w-6xl mx-auto">
+      <footer className="mt-20 border-t border-white/10 pt-8 pb-12 px-4 sm:px-8 lg:px-12 xl:px-16 text-center space-y-4 w-full max-w-[1600px] mx-auto">
         <div className="flex items-center justify-center gap-3">
           <div className="w-6 h-6 bg-[#fabb15] text-black font-gta font-bold flex items-center justify-center text-sm rounded-sm">
             H

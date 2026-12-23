@@ -236,9 +236,10 @@ const CERTS: CertItem[] = [
     badgeText: "text-white",
     description1: "Select or press ENTER to view degree specialization details.",
     description2: "Universiti Malaysia Pahang Al-Sultan Abdullah (Oct 2022 - Present). Specializing in Full-Stack Web/Mobile Architecture, Machine Learning, and Software QA.",
-    image: "/Degree_Dinner.PNG",
-    thumb: "/Degree_Dinner.PNG",
+    image: "/Degree_Convocation.webp",
+    thumb: "/Degree_Convocation.webp",
     modalImages: [
+      "/Degree_Convocation.webp",
       "/Degree_Dinner.PNG",
       "/Degree_Class.webp",
       "/Degree_Coursemate.JPG",
