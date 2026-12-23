@@ -563,8 +563,9 @@ const FEATURED_PROJECTS: SimpleCardItem[] = [
     badgeColor: "bg-[#059669]",
     badgeTextColor: "text-white",
     description: "A responsive utility bill calculator implementing a fair 30/70 hybrid split model, penny balancing, and 1-click WhatsApp summaries.",
-    image: "/split_ler_preview.webp",
-    modalImages: ["/split_ler_preview.webp"],
+    image: "/split_ler_landscape.mp4",
+    mobileImage: "/split_ler_portrait.mp4",
+    modalImages: ["/split_ler_landscape.mp4"],
     modalImageTitle: "APP PREVIEW",
     overview: "split_ler is a clean, responsive utility bill split calculator engineered for housemates and shared apartments. Powered by a 30/70 Hybrid Model, it allocates 30% fixed base overhead (standby power, Wi-Fi, refrigerator) equally among all housemates, while 70% active consumption is split proportionally by recorded person-days stayed. Features a guaranteed penny-balancing algorithm ensuring individual shares strictly equal the total bill to the cent, plus instant 1-click formatted WhatsApp and Telegram settlement summaries with DuitNow payment details.",
     highlights: [

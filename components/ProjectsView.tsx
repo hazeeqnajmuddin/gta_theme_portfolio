@@ -147,10 +147,12 @@ const PROJECTS: ProjectItem[] = [
     badgeText: "text-white",
     description1: "Select to view the split_ler hybrid utility bill split calculator.",
     description2: "A clean, responsive utility bill calculator built with React, Vite, TypeScript, and Tailwind CSS. Employs a 30/70 hybrid model, penny-balancing rounding logic, and 1-click formatted WhatsApp / Telegram settlement summaries.",
-    image: "/split_ler_preview.webp",
-    thumb: "/split_ler_preview.webp",
+    image: "/split_ler_landscape.mp4",
+    mobileImage: "/split_ler_portrait.mp4",
+    heroContainDesktop: true,
+    thumb: "/split_ler_landscape.mp4",
     modalImages: [
-      "/split_ler_preview.webp"
+      "/split_ler_landscape.mp4"
     ],
     modalImageTitle: "APP PREVIEW",
     overview: "split_ler is a clean, responsive utility bill split calculator engineered for housemates and shared apartments. Powered by a 30/70 Hybrid Model, it allocates 30% fixed base overhead (standby power, Wi-Fi, refrigerator) equally among all housemates, while 70% active consumption is split proportionally by recorded person-days stayed. Features a guaranteed penny-balancing algorithm ensuring individual shares strictly equal the total bill to the cent, plus instant 1-click formatted WhatsApp and Telegram settlement summaries with DuitNow payment details.",
