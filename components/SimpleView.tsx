@@ -41,7 +41,10 @@ import {
   Calculator,
   DollarSign,
   Briefcase,
-  FileCheck
+  FileCheck,
+  Dumbbell,
+  RefreshCw,
+  Utensils
 } from "lucide-react";
 import GtaModal from "./GtaModal";
 import { ModeToggleSwitch, SoundMuteButton } from "./GtaLayout";
@@ -510,6 +513,44 @@ const FEATURED_PROJECTS: SimpleCardItem[] = [
       { label: "AI MICROSERVICE API", url: "https://github.com/hazeeqnajmuddin/automate-ai-api" },
       { label: "DECISION TREE AI MODEL", url: "https://github.com/hazeeqnajmuddin/automate_dt_ai" }
     ]
+  },
+  {
+    id: "lean-body-hub",
+    title: "LEAN BODY HUB",
+    subtitle: "Cross-Device Synced Meal Prep & 12-Week Progressive Workout PWA",
+    badge: "FITNESS PWA",
+    badgeColor: "bg-[#10b981]",
+    badgeTextColor: "text-black",
+    description: "Mobile-first Next.js PWA syncing weekly air-fryer meal prep, Mon/Thu fasting, and a 12-week guided workout timer across PC and phone.",
+    image: "/lean_body_hub_preview.webp",
+    modalImages: ["/lean_body_hub_preview.webp"],
+    modalImageTitle: "APP PREVIEW",
+    overview: "Lean Body Hub (hazeeqnakabs) is a mobile-first Progressive Web App engineered to unify weekly air-fryer meal prep, Monday/Thursday Sunnah fasting schedules, and a 3-phase 12-week progressive calisthenics program. Features a zero-login Pair Sync engine (/api/sync) with per-key timestamp conflict merging across PC and phone, an interactive guided workout audio timer with animated SVG form demonstrations (including a 3-minute Bad-Day consistency mode), smart thaw reminders, and categorized grocery checklists.",
+    highlights: [
+      {
+        title: "Zero-Login PC & Phone Pair Sync",
+        desc: "Cross-device cloud state synchronization (/api/sync) using per-key timestamp conflict merging and offline-first localStorage resilience.",
+        icon: <RefreshCw className="w-4 h-4 text-[#00a8ff]" />
+      },
+      {
+        title: "3-Phase Guided Workout & SVG Player",
+        desc: "12-week progressive circuits (10m / 15m / 20m + 3m Bad-Day mode) with animated SVG exercise guides, Web Audio cues, and tap-to-jump intervals.",
+        icon: <Dumbbell className="w-4 h-4 text-[#fabb15]" />
+      },
+      {
+        title: "14-Meal Air-Fryer & Fasting Planner",
+        desc: "Weekly 5-bag air-fryer marinade recipes integrated with Monday & Thursday Sahur/Iftar fasting tracking and automated freezer thaw alerts.",
+        icon: <Utensils className="w-4 h-4 text-[#2ecc71]" />
+      },
+      {
+        title: "Smart Grocery List & Installable PWA",
+        desc: "Categorized shopping checklist, combined weekly consistency score analytics, dark/light themes, and standalone mobile home-screen support.",
+        icon: <Smartphone className="w-4 h-4 text-purple-400" />
+      }
+    ],
+    tags: ["Next.js", "TypeScript", "Tailwind CSS", "PWA Manifest", "Cloud Pair Sync API", "Conflict-Free State Merge", "Animated SVG", "Web Audio Timer"],
+    demoUrl: "https://hazeeqnakabs.hazeeq.my",
+    link: "https://hazeeqnakabs.hazeeq.my"
   },
   {
     id: "split-ler",
