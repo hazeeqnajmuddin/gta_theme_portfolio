@@ -4,6 +4,7 @@ import React, { useState, useRef, useEffect, Suspense } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import GtaLayout from "./GtaLayout";
 import GtaModal from "./GtaModal";
+import ResponsiveMedia from "./ResponsiveMedia";
 import { useInputDeviceMode } from "@/hooks/useInputDeviceMode";
 import { useSearchParams, useRouter } from "next/navigation";
 import { useWasdNavigation } from "@/hooks/useWasdNavigation";
@@ -38,6 +39,7 @@ export interface ProjectItem {
   description2: string;
   image: string;
   mobileImage?: string;
+  heroContainDesktop?: boolean;
   thumb: string;
   overview: string;
   modules: ProjectDetailModule[];
@@ -102,11 +104,12 @@ const PROJECTS: ProjectItem[] = [
     badgeText: "text-black",
     description1: "Select to view Lean Body Hub synced meal prep & 12-week workout PWA.",
     description2: "A mobile-first Progressive Web App built with Next.js, TypeScript, and Tailwind CSS. Features zero-login PC-to-phone cloud pair sync, a 3-phase guided workout timer with animated SVG exercise forms, and weekly air-fryer meal & Mon/Thu fasting tracking.",
-    image: "/lean_body_hub_landscape.webp",
-    mobileImage: "/lean_body_hub_portrait.webp",
-    thumb: "/lean_body_hub_landscape.webp",
+    image: "/lean_body_hub_landscape.mp4",
+    mobileImage: "/lean_body_hub_portrait.mp4",
+    heroContainDesktop: true,
+    thumb: "/lean_body_hub_landscape.mp4",
     modalImages: [
-      "/lean_body_hub_landscape.webp"
+      "/lean_body_hub_landscape.mp4"
     ],
     modalImageTitle: "APP PREVIEW",
     overview: "Lean Body Hub (hazeeqnakabs) is a mobile-first Progressive Web App engineered to unify weekly air-fryer meal prep, Monday/Thursday Sunnah fasting schedules, and a 3-phase 12-week progressive calisthenics program. Features a zero-login Pair Sync engine (/api/sync) with per-key timestamp conflict merging across PC and phone, an interactive guided workout audio timer with animated SVG form demonstrations (including a 3-minute Bad-Day consistency mode), smart thaw reminders, and categorized grocery checklists.",
@@ -510,20 +513,38 @@ function ProjectsContent({ onNavigate, activeTab = "/projects", initialActiveId,
           gtaSound.playSelect();
           setIsModalOpen(true);
         }}
-        className="relative w-full flex-grow min-h-[40vh] bg-[#1a1a1a] cursor-pointer group"
+        className={`relative w-full flex-grow min-h-[40vh] cursor-pointer group overflow-hidden ${
+          activeProject.heroContainDesktop ? "bg-[#090b0e]" : "bg-[#1a1a1a]"
+        }`}
       >
-        <picture>
-          {activeProject.mobileImage && (
-            <source media="(max-width: 767px)" srcSet={activeProject.mobileImage} />
-          )}
-          <img
-            src={activeProject.image}
-            alt={activeProject.title}
-            className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.01]"
-            draggable={false}
+        {activeProject.heroContainDesktop && (
+          <div
+            aria-hidden="true"
+            className="hidden md:block absolute inset-0 pointer-events-none"
+            style={{
+              background:
+                "radial-gradient(circle at 22% 50%, rgba(16, 185, 129, 0.14) 0%, rgba(9, 11, 14, 0) 55%)",
+            }}
           />
-        </picture>
-        <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/60 to-transparent" />
+        )}
+        <ResponsiveMedia
+          src={activeProject.image}
+          mobileSrc={activeProject.mobileImage}
+          alt={activeProject.title}
+          className={
+            activeProject.heroContainDesktop
+              ? "absolute inset-0 w-full h-full object-cover md:inset-y-0 md:right-0 md:left-auto md:w-auto md:h-full md:object-contain md:object-right md:[mask-image:linear-gradient(to_right,transparent_0%,black_14%,black_100%)] transition-transform duration-500 group-hover:scale-[1.01]"
+              : "absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.01]"
+          }
+          draggable={false}
+        />
+        <div
+          className={
+            activeProject.heroContainDesktop
+              ? "absolute inset-0 bg-gradient-to-r from-black/90 via-black/55 to-transparent md:from-[#090b0e]/95 md:via-[#090b0e]/45 md:to-transparent"
+              : "absolute inset-0 bg-gradient-to-r from-black/90 via-black/60 to-transparent"
+          }
+        />
         
         <div className="absolute top-1/2 -translate-y-1/2 left-4 sm:left-8 md:left-12 right-4 max-w-lg">
           {activeProject.badge && (
@@ -627,7 +648,7 @@ function ProjectsContent({ onNavigate, activeTab = "/projects", initialActiveId,
                   : "md:border-transparent opacity-100 md:opacity-60 hover:opacity-100"
               }`}
             >
-              <img
+              <ResponsiveMedia
                 src={project.thumb}
                 alt={project.title}
                 className="absolute inset-0 w-full h-full object-cover"

@@ -4,6 +4,7 @@ import React, { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, ExternalLink, Globe, ShieldCheck, FolderGit2 } from "lucide-react";
 import { gtaSound } from "@/utils/gtaSounds";
+import ResponsiveMedia from "./ResponsiveMedia";
 
 const GithubIcon = ({ className = "w-4 h-4" }: { className?: string }) => (
   <svg className={className} viewBox="0 0 24 24" fill="currentColor">
@@ -189,7 +190,7 @@ export default function GtaModal({ isOpen, onClose, card, onNavigateLink }: GtaM
           >
             {/* Header backdrop image */}
             <div className="relative h-48 sm:h-56 md:h-64 shrink-0 overflow-hidden">
-              <img
+              <ResponsiveMedia
                 src={card.image}
                 alt={card.title}
                 className="w-full h-full object-cover"
@@ -284,16 +285,14 @@ export default function GtaModal({ isOpen, onClose, card, onNavigateLink }: GtaM
                       return (
                         <div key={idx} className="relative rounded-sm overflow-hidden border border-white/20 bg-zinc-900 shadow-md group shrink-0">
                           {useResponsiveMobile ? (
-                            <picture>
-                              <source media="(max-width: 767px)" srcSet={card.mobileImage} />
-                              <img
-                                src={imgUrl}
-                                alt={`${card.title} preview ${idx + 1}`}
-                                className="w-full max-w-[260px] md:max-w-[440px] h-auto object-contain rounded-sm transition-transform duration-300 group-hover:scale-[1.02]"
-                              />
-                            </picture>
+                            <ResponsiveMedia
+                              src={imgUrl}
+                              mobileSrc={card.mobileImage}
+                              alt={`${card.title} preview ${idx + 1}`}
+                              className="w-full max-w-[260px] md:max-w-[480px] h-auto object-contain rounded-sm transition-transform duration-300 group-hover:scale-[1.02]"
+                            />
                           ) : (
-                            <img
+                            <ResponsiveMedia
                               src={imgUrl}
                               alt={`${card.title} photo ${idx + 1}`}
                               className="h-40 sm:h-48 w-auto max-w-[240px] sm:max-w-[280px] object-cover rounded-sm transition-transform duration-300 group-hover:scale-105"

@@ -47,6 +47,7 @@ import {
   Utensils
 } from "lucide-react";
 import GtaModal from "./GtaModal";
+import ResponsiveMedia from "./ResponsiveMedia";
 import { ModeToggleSwitch, SoundMuteButton } from "./GtaLayout";
 import { gtaSound } from "@/utils/gtaSounds";
 
@@ -523,9 +524,9 @@ const FEATURED_PROJECTS: SimpleCardItem[] = [
     badgeColor: "bg-[#10b981]",
     badgeTextColor: "text-black",
     description: "Mobile-first Next.js PWA syncing weekly air-fryer meal prep, Mon/Thu fasting, and a 12-week guided workout timer across PC and phone.",
-    image: "/lean_body_hub_landscape.webp",
-    mobileImage: "/lean_body_hub_portrait.webp",
-    modalImages: ["/lean_body_hub_landscape.webp"],
+    image: "/lean_body_hub_landscape.mp4",
+    mobileImage: "/lean_body_hub_portrait.mp4",
+    modalImages: ["/lean_body_hub_landscape.mp4"],
     modalImageTitle: "APP PREVIEW",
     overview: "Lean Body Hub (hazeeqnakabs) is a mobile-first Progressive Web App engineered to unify weekly air-fryer meal prep, Monday/Thursday Sunnah fasting schedules, and a 3-phase 12-week progressive calisthenics program. Features a zero-login Pair Sync engine (/api/sync) with per-key timestamp conflict merging across PC and phone, an interactive guided workout audio timer with animated SVG form demonstrations (including a 3-minute Bad-Day consistency mode), smart thaw reminders, and categorized grocery checklists.",
     highlights: [
@@ -1772,16 +1773,12 @@ export default function SimpleView() {
                 className="group relative bg-[#141414] border border-white/15 hover:border-[#2ecc71] rounded-sm overflow-hidden transition-all duration-200 cursor-pointer flex flex-col justify-between shadow-lg"
               >
                 <div className={`relative w-full overflow-hidden ${project.mobileImage ? "aspect-[9/16] sm:h-[460px] sm:aspect-auto md:h-48" : "h-44 md:h-48"}`}>
-                  <picture>
-                    {project.mobileImage && (
-                      <source media="(max-width: 767px)" srcSet={project.mobileImage} />
-                    )}
-                    <img
-                      src={project.image}
-                      alt={project.title}
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                  </picture>
+                  <ResponsiveMedia
+                    src={project.image}
+                    mobileSrc={project.mobileImage}
+                    alt={project.title}
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#141414] via-black/40 to-transparent" />
 
                   {project.badge && (
