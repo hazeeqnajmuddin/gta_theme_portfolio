@@ -33,6 +33,7 @@ export interface GtaModalData {
   badgeTextColor?: string;
   badgeText?: string;
   image: string;
+  mobileImage?: string;
   overview: string;
   highlights?: GtaModalHighlightItem[];
   tags?: string[];
@@ -278,15 +279,29 @@ export default function GtaModal({ isOpen, onClose, card, onNavigateLink }: GtaM
                     <span>{card.modalImageTitle || "GALLERY / IMAGES"}</span>
                   </h3>
                   <div className="flex flex-wrap items-center justify-start gap-3 sm:gap-4">
-                    {galleryImages.map((imgUrl, idx) => (
-                      <div key={idx} className="relative rounded-sm overflow-hidden border border-white/20 bg-zinc-900 shadow-md group shrink-0">
-                        <img
-                          src={imgUrl}
-                          alt={`${card.title} photo ${idx + 1}`}
-                          className="h-40 sm:h-48 w-auto max-w-[240px] sm:max-w-[280px] object-cover rounded-sm transition-transform duration-300 group-hover:scale-105"
-                        />
-                      </div>
-                    ))}
+                    {galleryImages.map((imgUrl, idx) => {
+                      const useResponsiveMobile = Boolean(card.mobileImage && imgUrl === card.image);
+                      return (
+                        <div key={idx} className="relative rounded-sm overflow-hidden border border-white/20 bg-zinc-900 shadow-md group shrink-0">
+                          {useResponsiveMobile ? (
+                            <picture>
+                              <source media="(max-width: 767px)" srcSet={card.mobileImage} />
+                              <img
+                                src={imgUrl}
+                                alt={`${card.title} preview ${idx + 1}`}
+                                className="w-full max-w-[260px] md:max-w-[440px] h-auto object-contain rounded-sm transition-transform duration-300 group-hover:scale-[1.02]"
+                              />
+                            </picture>
+                          ) : (
+                            <img
+                              src={imgUrl}
+                              alt={`${card.title} photo ${idx + 1}`}
+                              className="h-40 sm:h-48 w-auto max-w-[240px] sm:max-w-[280px] object-cover rounded-sm transition-transform duration-300 group-hover:scale-105"
+                            />
+                          )}
+                        </div>
+                      );
+                    })}
                   </div>
                 </div>
               )}

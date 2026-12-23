@@ -37,6 +37,7 @@ export interface ProjectItem {
   description1: string;
   description2: string;
   image: string;
+  mobileImage?: string;
   thumb: string;
   overview: string;
   modules: ProjectDetailModule[];
@@ -101,10 +102,11 @@ const PROJECTS: ProjectItem[] = [
     badgeText: "text-black",
     description1: "Select to view Lean Body Hub synced meal prep & 12-week workout PWA.",
     description2: "A mobile-first Progressive Web App built with Next.js, TypeScript, and Tailwind CSS. Features zero-login PC-to-phone cloud pair sync, a 3-phase guided workout timer with animated SVG exercise forms, and weekly air-fryer meal & Mon/Thu fasting tracking.",
-    image: "/lean_body_hub_preview.webp",
-    thumb: "/lean_body_hub_preview.webp",
+    image: "/lean_body_hub_landscape.webp",
+    mobileImage: "/lean_body_hub_portrait.webp",
+    thumb: "/lean_body_hub_landscape.webp",
     modalImages: [
-      "/lean_body_hub_preview.webp"
+      "/lean_body_hub_landscape.webp"
     ],
     modalImageTitle: "APP PREVIEW",
     overview: "Lean Body Hub (hazeeqnakabs) is a mobile-first Progressive Web App engineered to unify weekly air-fryer meal prep, Monday/Thursday Sunnah fasting schedules, and a 3-phase 12-week progressive calisthenics program. Features a zero-login Pair Sync engine (/api/sync) with per-key timestamp conflict merging across PC and phone, an interactive guided workout audio timer with animated SVG form demonstrations (including a 3-minute Bad-Day consistency mode), smart thaw reminders, and categorized grocery checklists.",
@@ -510,12 +512,17 @@ function ProjectsContent({ onNavigate, activeTab = "/projects", initialActiveId,
         }}
         className="relative w-full flex-grow min-h-[40vh] bg-[#1a1a1a] cursor-pointer group"
       >
-        <img
-          src={activeProject.image}
-          alt={activeProject.title}
-          className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.01]"
-          draggable={false}
-        />
+        <picture>
+          {activeProject.mobileImage && (
+            <source media="(max-width: 767px)" srcSet={activeProject.mobileImage} />
+          )}
+          <img
+            src={activeProject.image}
+            alt={activeProject.title}
+            className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.01]"
+            draggable={false}
+          />
+        </picture>
         <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/60 to-transparent" />
         
         <div className="absolute top-1/2 -translate-y-1/2 left-4 sm:left-8 md:left-12 right-4 max-w-lg">
@@ -655,6 +662,7 @@ function ProjectsContent({ onNavigate, activeTab = "/projects", initialActiveId,
           badgeColor: activeProject.badgeColor,
           badgeText: activeProject.badgeText,
           image: activeProject.image,
+          mobileImage: activeProject.mobileImage,
           overview: activeProject.overview,
           highlights: activeProject.modules,
           tags: activeProject.technologies,
