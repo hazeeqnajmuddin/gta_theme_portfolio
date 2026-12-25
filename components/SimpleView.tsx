@@ -603,8 +603,9 @@ const FEATURED_PROJECTS: SimpleCardItem[] = [
     badgeColor: "bg-[#ee4d2d]",
     badgeTextColor: "text-white",
     description: "A 100% client-side privacy-first web app analyzing Shopee purchase history and exporting shareable 9:16 Story cards.",
-    image: "/shopee_wrapped_preview.webp",
-    modalImages: ["/shopee_wrapped_preview.webp"],
+    image: "/shopee_wrapped_landscape.mp4",
+    mobileImage: "/shopee_wrapped_portrait.mp4",
+    modalImages: ["/shopee_wrapped_landscape.mp4"],
     modalImageTitle: "APP PREVIEW",
     overview: "Shopee Wrapped is a 100% client-side privacy-first web application that extracts, calculates, and visualizes lifetime purchase histories and spending on Shopee. Operates via an authenticated browser bookmarklet or console script with zero server uploads and zero password risk. Analyzes monthly spending trends, peak sale surges (9.9, 11.11, 12.12), top merchant rankings, and assigns shopper personas. Exports high-res 9:16 Story PNG cards tailored for WhatsApp Status and Instagram Stories, complete with searchable order tables and CSV export.",
     highlights: [

@@ -40,6 +40,7 @@ export interface ProjectItem {
   image: string;
   mobileImage?: string;
   heroContainDesktop?: boolean;
+  heroGlowColor?: string;
   thumb: string;
   overview: string;
   modules: ProjectDetailModule[];
@@ -191,10 +192,13 @@ const PROJECTS: ProjectItem[] = [
     badgeText: "text-white",
     description1: "Select to view Shopee Wrapped privacy-first spend analyzer and story generator.",
     description2: "A 100% client-side privacy-first web application that extracts, calculates, and visualizes lifetime purchase histories and spending on Shopee. Generates high-res 9:16 Story PNG cards tailored for WhatsApp Status and Instagram Stories.",
-    image: "/shopee_wrapped_preview.webp",
-    thumb: "/shopee_wrapped_preview.webp",
+    image: "/shopee_wrapped_landscape.mp4",
+    mobileImage: "/shopee_wrapped_portrait.mp4",
+    heroContainDesktop: true,
+    heroGlowColor: "rgba(238, 77, 45, 0.18)",
+    thumb: "/shopee_wrapped_landscape.mp4",
     modalImages: [
-      "/shopee_wrapped_preview.webp"
+      "/shopee_wrapped_landscape.mp4"
     ],
     modalImageTitle: "APP PREVIEW",
     overview: "Shopee Wrapped is a 100% client-side privacy-first web application that extracts, calculates, and visualizes lifetime purchase histories and spending on Shopee. Operates via an authenticated browser bookmarklet or console script with zero server uploads and zero password risk. Analyzes monthly spending trends, peak sale surges (9.9, 11.11, 12.12), top merchant rankings, and assigns shopper personas. Exports high-res 9:16 Story PNG cards tailored for WhatsApp Status and Instagram Stories, complete with searchable order tables and CSV export.",
@@ -524,8 +528,7 @@ function ProjectsContent({ onNavigate, activeTab = "/projects", initialActiveId,
             aria-hidden="true"
             className="hidden md:block absolute inset-0 pointer-events-none"
             style={{
-              background:
-                "radial-gradient(circle at 22% 50%, rgba(16, 185, 129, 0.14) 0%, rgba(9, 11, 14, 0) 55%)",
+              background: `radial-gradient(circle at 22% 50%, ${activeProject.heroGlowColor || "rgba(16, 185, 129, 0.14)"} 0%, rgba(9, 11, 14, 0) 55%)`,
             }}
           />
         )}
